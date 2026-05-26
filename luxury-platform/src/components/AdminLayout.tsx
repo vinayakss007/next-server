@@ -12,13 +12,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   const navItems = [
-    { href: '/admin/dashboard', label: 'Dashboard' },
-    { href: '/admin/categories', label: 'Categories' },
-    { href: '/admin/services', label: 'Services' },
-    { href: '/admin/suppliers', label: 'Suppliers' },
-    { href: '/admin/inquiries', label: 'Inquiries' },
-    { href: '/admin/testimonials', label: 'Testimonials' },
-    { href: '/admin/settings', label: 'Settings' },
+    { href: '/admin/dashboard', label: 'Dashboard', section: '' },
+    { href: '/admin/inquiries', label: 'Inquiries', section: '' },
+    { href: '/admin/categories', label: 'Categories', section: 'Content' },
+    { href: '/admin/services', label: 'Services', section: '' },
+    { href: '/admin/testimonials', label: 'Testimonials', section: '' },
+    { href: '/admin/media', label: 'Media Library', section: '' },
+    { href: '/admin/suppliers', label: 'Suppliers', section: 'Operations' },
+    { href: '/admin/users', label: 'Admin Users', section: 'System' },
+    { href: '/admin/appearance', label: 'Appearance', section: '' },
+    { href: '/admin/settings', label: 'Settings', section: '' },
+    { href: '/admin/activity', label: 'Activity Log', section: '' },
   ];
 
   return (
@@ -38,19 +42,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       <div className="flex">
         <aside className="w-64 min-h-screen bg-luxury-dark border-r border-gold-500/10 p-6">
-          <nav className="space-y-2">
-            {navItems.map(item => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`block px-4 py-2 text-sm rounded-sm transition-all ${
-                  pathname === item.href 
-                    ? 'text-gold-500 bg-gold-500/10' 
-                    : 'text-gray-400 hover:text-gold-500 hover:bg-gold-500/5'
-                }`}
-              >
-                {item.label}
-              </Link>
+          <nav className="space-y-1">
+            {navItems.map((item, i) => (
+              <div key={item.href}>
+                {item.section && (
+                  <p className="text-xs text-gray-600 uppercase tracking-wider mt-4 mb-2 px-4">{item.section}</p>
+                )}
+                <Link
+                  href={item.href}
+                  className={`block px-4 py-2 text-sm rounded-sm transition-all ${
+                    pathname === item.href 
+                      ? 'text-gold-500 bg-gold-500/10' 
+                      : 'text-gray-400 hover:text-gold-500 hover:bg-gold-500/5'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </div>
             ))}
           </nav>
         </aside>
