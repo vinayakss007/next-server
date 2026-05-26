@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #FFF9E6;
+  --color-gold-100: #FFF0B3;
+  --color-gold-200: #FFE680;
+  --color-gold-300: #FFDB4D;
+  --color-gold-400: #FFD11A;
+  --color-gold-500: #C8A951;
+  --color-gold-600: #B8860B;
+  --color-gold-700: #8B6914;
+  --color-gold-800: #5C4510;
+  --color-gold-900: #2E220A;
+
+  --color-luxury-black: #0A0A0A;
+  --color-luxury-dark: #1A1A1A;
+  --color-luxury-charcoal: #2D2D2D;
+  --color-luxury-cream: #FAF8F5;
+  --color-luxury-ivory: #FFFFF0;
+  --color-luxury-pearl: #F5F5F0;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+
+  --animate-fade-in: fadeIn 0.8s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-shimmer: shimmer 2s infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-luxury-black);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold-500) 30%, transparent);
+    color: var(--color-gold-100);
+  }
+}
+
+@utility luxury-card {
+  background-color: var(--color-luxury-dark);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 20%, transparent);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+  transition: all 0.5s;
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-gold-500) 50%, transparent);
+    box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--color-gold-500) 10%, transparent);
+  }
+}
+
+@utility luxury-button {
+  background: linear-gradient(135deg, #C8A951 0%, #FFD700 50%, #B8860B 100%);
+  color: var(--color-luxury-black);
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  display: inline-block;
+  text-align: center;
+  &:hover {
+    box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--color-gold-500) 30%, transparent);
+    transform: scale(1.05);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@utility luxury-button-outline {
+  border: 1px solid var(--color-gold-500);
+  color: var(--color-gold-500);
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  display: inline-block;
+  text-align: center;
+  &:hover {
+    background-color: var(--color-gold-500);
+    color: var(--color-luxury-black);
+  }
+}
+
+@utility luxury-input {
+  width: 100%;
+  background-color: var(--color-luxury-charcoal);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 20%, transparent);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  color: white;
+  transition: all 0.3s;
+  &::placeholder {
+    color: #6b7280;
+  }
+  &:focus {
+    border-color: var(--color-gold-500);
+    outline: none;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold-500) 50%, transparent);
+  }
+}
+
+@utility luxury-heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+@utility luxury-subheading {
+  font-family: var(--font-display);
+  color: var(--color-gold-500);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+@utility gold-line {
+  width: 4rem;
+  height: 2px;
+  background: linear-gradient(135deg, #C8A951 0%, #FFD700 50%, #B8860B 100%);
+}
+
+@utility luxury-gradient-text {
+  background: linear-gradient(135deg, #C8A951 0%, #FFD700 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Google Fonts import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8A951;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
